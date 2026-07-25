@@ -159,6 +159,14 @@ git push -u origin feature/your-new-function
 ```
 The -u (or --set-upstream) flag links your local branch with the remote host. For future updates, typing a simple git push will suffice.
 
+### or use a new branch approach. When to use what ...
+Experimental - Use a branch for local, temporary safety nets while you are actively hacking on code.Use a tag for historical milestones that you want to preserve forever and never intend to change (e.g., v2.4.0-stable).
+
+Step 1: Create a Bookmark (Backup Branch)Switch to main code: Go to your stable main branch using the Git Documentation (main or master).Make a bookmark branch: Run ``git checkout -b backup-before-refactor`` to save an exact copy of your current working state.Create your work branch: From that same safe spot, branch out again for your actual edits: ``git checkout -b my-refactor-work``.
+Step 2: Do the Refactor WorkChange code: Edit your files safely on the my-refactor-work branch.Save small steps: Run ``git add . ``and ``git commit -m "Progress during refactor"`` often so you have micro-checkpoints.
+Step 3: Restore if the Refactor Fails
+Throw away changes: If your refactor fails and you want to completely wipe out the experimental work and go back to your bookmark, switch back to your backup or main branch.Reset hard: Force your working folder back to the clean bookmark state using ``git checkout backup-before-refactor`` or restart your work branch from it.
+
 # Using Heroku
 - Install Heroku Toolbelt - Download toolbelt [toolbelt.heroku.com](http://toolbelt.heroku.com) `$ wget -O- https://toolbelt.heroku.com/install-ubuntu.sh | sh`
 - Install package `heroku`
