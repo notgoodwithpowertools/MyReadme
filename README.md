@@ -167,6 +167,10 @@ Step 2: Do the Refactor WorkChange code: Edit your files safely on the my-refact
 Step 3: Restore if the Refactor Fails
 Throw away changes: If your refactor fails and you want to completely wipe out the experimental work and go back to your bookmark, switch back to your backup or main branch.Reset hard: Force your working folder back to the clean bookmark state using ``git checkout backup-before-refactor`` or restart your work branch from it.
 
+## Branch Backup and Merge
+``
+git branch backup/accreditation-phase1-pre-changes-dec-mmerge feature/accreditation-phase1
+``
 # Using Heroku
 - Install Heroku Toolbelt - Download toolbelt [toolbelt.heroku.com](http://toolbelt.heroku.com) `$ wget -O- https://toolbelt.heroku.com/install-ubuntu.sh | sh`
 - Install package `heroku`
